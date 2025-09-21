@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas para Ti 🌼</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #3EE65B, #fff59d);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      font-family: "Arial", sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      color: #f9a825;
+      text-shadow: 1px 1px 2px #555;
+      z-index: 2;
+    }
+
+    .flower {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, #ffeb3b 40%, #fbc02d 100%);
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+      margin: 15px;
+      transition: transform 0.3s;
+      z-index: 2;
+    }
+
+    .flower:hover {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    .flower::before, .flower::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, #ffeb3b 40%, #fbc02d 100%);
+      border-radius: 50%;
+      top: 0;
+      left: 0;
+    }
+
+    .flower::before {
+      transform: rotate(45deg);
+    }
+
+    .flower::after {
+      transform: rotate(-45deg);
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #333;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+      animation: fadeIn 1s ease-in-out;
+      z-index: 2;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Estilos para las flores que caen */
+    .falling-flower {
+      position: absolute;
+      top: -50px;
+      font-size: 50px;
+      color: #fbc02d;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌻 Flores Amarillas para Ti 🌻</h1>
+  
+  <div class="flower" onclick="showMessage()"></div>
+  
+  <p class="message" id="mensaje">Eres una persona muy especial para mí, y aunque me hubiera encantado darte estas flores amarillas en persona, hoy te las entrego de esta manera. Perdóname por no poder tener el detalle físico, pero lo importante es que van con el mismo cariño y el mismo deseo de verte feliz. Ojalá estas flores digitales logren sacarte una sonrisa.💛</p>
+
+  <script>
+    function showMessage() {
+      document.getElementById("mensaje").style.display = "block";
+    }
+
+    // Función para crear flores cayendo
+    function createFallingFlower() {
+      const flower = document.createElement("div");
+      flower.classList.add("falling-flower");
+      flower.innerHTML = "🌻";
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(flower);
+
+      // Eliminar la flor después de caer
+      setTimeout(() => {
+        flower.remove();
+      }, 8000);
+    }
+
+    // Generar flores cayendo continuamente
+    setInterval(createFallingFlower, 500);
+  </script>
+</body>
+</html>
